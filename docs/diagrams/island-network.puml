@@ -1,0 +1,10 @@
+@startuml
+title Island Network Schema - Isola Finta (synthetic, seed.py)
+' Schematic: 10 zones, 16 routes (capacity/tick), 4 shelters, 2 ports.
+' Zones: Summit Crater, North Coast 800, East Village 1200, West Village 900,
+' Central Town 2000, South Town 1500, Main Port 300, Shelter Hill, East Fields, North Jetty.
+' Shelters: Hill 1800, East School 1500, South Gym 1200, West Hall 1000 (closed).
+' Ports: Main Port ferry 150/tick, North Jetty boats 50/tick.
+' Baseline hazard sector: summit, north-coast, east-village.
+' Population 6700, vulnerable 1340. Synthetic data, not to scale, north up.
+@enduml

@@ -1,0 +1,41 @@
+@startuml
+title Use-Case Diagram - Aeolian Shield
+left to right direction
+actor Planner
+actor "Municipal Operator" as Operator
+actor "Shelter Manager" as ShelterMgr
+actor Citizen
+actor Admin
+rectangle "Aeolian Shield system boundary" {
+  usecase "UC-1 Create scenario" as UC1
+  usecase "UC-2 Define hazard" as UC2
+  usecase "UC-3 Run simulation (+policy/weather)" as UC3
+  usecase "UC-4 Allocate shelters" as UC4
+  usecase "UC-5 What-if comparison" as UC5
+  usecase "UC-6 Issue alerts (simulated)" as UC6
+  usecase "UC-7 Replay & export" as UC7
+  usecase "UC-8 View map & alerts" as UC8
+  usecase "UC-9 Manage evacuation policy (DSL)" as UC9
+  usecase "UC-10 Log in / administer users" as UC10
+}
+actor "Simulation Engine + Policy Runtime" as Engine <<system actor>>
+actor "Event Bus + Notification Adapters" as Bus <<system actor>>
+actor "Leaflet / OpenStreetMap" as OSM <<system actor>>
+actor "Open-Meteo Weather API" as Weather <<system actor>>
+Planner --> UC1
+Planner --> UC2
+Planner --> UC5
+Planner --> UC7
+Planner --> UC9
+Operator --> UC3
+Operator --> UC6
+ShelterMgr --> UC4
+Citizen --> UC7
+Citizen --> UC8
+Admin --> UC10
+UC3 --> Engine
+UC6 --> Bus
+UC8 --> OSM
+Weather --> UC3
+note bottom: Login (UC-10) applies to every human actor. Island/population data synthetic.
+@enduml

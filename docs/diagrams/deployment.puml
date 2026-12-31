@@ -1,0 +1,16 @@
+@startuml
+title Deployment Diagram
+node "Browser" <<device>> { [Leaflet map + policy editor] }
+node "Workstation" <<device>> { [CLI artefact - local package] }
+node "Docker app" <<container>> { [aeolian_shield :8000, non-root, requirements: cryptography] }
+node "Data" <<volume>> { [aeolian_shield.db SQLite] }
+node "CI runner" <<node>> { [GitHub Actions: deps, compile, 222 tests, demo smoke, image build] }
+cloud "Third-party services" { [OpenStreetMap tiles] [Leaflet CDN] [Open-Meteo API] }
+[Leaflet map + policy editor] --> [aeolian_shield :8000, non-root, requirements: cryptography] : HTTPS Bearer token
+[CLI artefact - local package] --> [aeolian_shield :8000, non-root, requirements: cryptography] : local process (same facade)
+[aeolian_shield :8000, non-root, requirements: cryptography] --> [aeolian_shield.db SQLite] : file I/O
+[GitHub Actions: deps, compile, 222 tests, demo smoke, image build] ..> [aeolian_shield :8000, non-root, requirements: cryptography] : builds image
+[aeolian_shield :8000, non-root, requirements: cryptography] --> [Open-Meteo API] : HTTPS JSON (timeout+cache, fallback)
+[Leaflet map + policy editor] ..> [OpenStreetMap tiles] : tiles/CDN (SVG fallback)
+note bottom: Secrets AEOLIAN_SECRET_KEY / AEOLIAN_ENCRYPTION_KEY via environment.
+@enduml

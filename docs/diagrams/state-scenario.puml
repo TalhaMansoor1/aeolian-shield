@@ -1,0 +1,15 @@
+@startuml
+title State Diagram - Scenario Lifecycle
+[*] --> draft
+draft --> validated : validate [problems = empty]
+validated --> running : start
+running --> paused : pause
+paused --> running : resume
+running --> completed : complete [evacuated or max_ticks]
+paused --> completed : complete
+completed --> archived : archive
+draft --> archived : archive (discard)
+validated --> archived : archive
+archived --> [*]
+note bottom: Invalid transition raises InvalidStateTransition (HTTP 409).\nZone alert level per tick: info -> watch -> warning [>=0.50] -> emergency [>=0.85]
+@enduml

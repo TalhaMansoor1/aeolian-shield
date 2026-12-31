@@ -1,0 +1,49 @@
+@startuml
+title Component / Architecture Schema - MVC + Layered Monolith
+package "Presentation (View+Controller)" {
+  [Leaflet Map View - OSM tiles, GeoJSON] as View
+  [REST Controller api.py - auth+RBAC] as API
+  [CLI Controller cli.py] as CLI
+}
+package "Facade + Security" {
+  [AeolianShieldFacade services.py] as Facade
+  [Auth/RBAC/Encryption security.py] as Sec
+}
+package "Application services" {
+  [ScenarioService]
+  [AllocationService]
+  [AlertService]
+  [AnalyticsService]
+  [PolicyService]
+}
+package "Simulation core + domain (Model)" {
+  [SimulationEngine + PolicyRuntime] as Engine
+  [Strategies + IslandGraph]
+  [Domain model]
+}
+package Infrastructure {
+  [Repositories <<interface>> memory/JSON/SQLite] as Repo
+  [Adapters GeoJSON/iCalendar/notify]
+  [Weather Adapter weather.py] as Wx
+}
+cloud "OpenStreetMap tiles" as OSM
+cloud "Leaflet.js CDN" as Leaflet
+cloud "Open-Meteo API" as OM
+[EventBus <<Observer>>] as Bus
+View --> Facade : GeoJSON
+API --> Facade : calls
+CLI --> Facade
+Facade --> ScenarioService
+Facade --> AllocationService
+Facade --> AlertService
+Facade --> AnalyticsService
+Facade --> PolicyService
+AllocationService --> Engine : allocate
+PolicyService --> Engine : policy document
+Engine --> Repo : persist
+[Domain model] --> Repo : serialise
+View ..> OSM : tiles (SVG fallback)
+View ..> Leaflet
+Wx ..> OM : HTTPS JSON (synthetic fallback)
+Sec ..> [cryptography Fernet] : encrypt fields
+@enduml

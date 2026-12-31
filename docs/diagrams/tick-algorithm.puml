@@ -1,0 +1,23 @@
+@startuml
+title Simulation Tick Algorithm - One Tick (simulation.py)
+start
+:START tick t;
+:1 Hazard intensity per zone;
+if (intensity >= 0.50 / 0.85?) then (yes)
+  :Issue alerts warning/emergency;
+endif
+:2 Advance in-transit chunks (arrivals);
+:3 Ferry boarding <= port throughput;
+if (all evacuated or t = max_ticks?) then (yes)
+  :END SimulationResult;
+  stop
+else (no)
+endif
+:4 Rebuild graph weights (hazard x congestion x strategy);
+:5 Dijkstra per waiting chunk (seeded shuffle);
+:6 Move min(chunk, route cap, departure cap 2000);
+:7 Congestion update;
+:8 Snapshot tick;
+:t <- t + 1, loop;
+detach
+@enduml

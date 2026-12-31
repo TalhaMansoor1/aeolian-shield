@@ -1,0 +1,19 @@
+@startuml
+title UI Navigation & Page-Flow Schema — Aeolian Shield (Figure 13)
+' Renderer of record: render_diagrams.py ui_navigation() -> ui-navigation.png
+rectangle "Application shell (sidebar + topbar + footer)" {
+  [Login #/login] --> [Command Dashboard #/dashboard] : login (token)
+  [Command Dashboard #/dashboard] --> [Login #/login] : logout / 401
+  [Command Dashboard #/dashboard] --> [Live Map #/map]
+  [Command Dashboard #/dashboard] --> [Simulation #/simulation/:id] : run baseline
+  [Command Dashboard #/dashboard] --> [Policy Studio #/policies]
+  [Scenarios #/scenarios] --> [Simulation #/simulation/:id] : run / results
+  [Policy Studio #/policies] --> [Simulation #/simulation/:id] : run with policy
+  [Compare #/compare]
+  [Alerts #/alerts]
+  [Admin / Users #/admin] <<admin only>>
+  [Settings #/settings]
+}
+[Command Dashboard #/dashboard] ..> [JSON API - Controller] : fetch JSON, RBAC
+note bottom: Role-aware UI; forbidden actions hidden/disabled with reason;\nserver still returns 401/403. Synthetic-data badge on every page.
+@enduml

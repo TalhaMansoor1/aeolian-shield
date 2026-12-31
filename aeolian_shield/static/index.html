@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aeolian Shield — volcanic-island evacuation intelligence. Synthetic training simulator; not for real emergency use.">
+<meta name="theme-color" content="#0b1220">
+<title>Aeolian Shield — Evacuation Intelligence</title>
+<link rel="icon" type="image/svg+xml" href="static/favicon.svg" onerror="this.href='favicon.svg'">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="static/app.css" onerror="this.onerror=null;this.href='app.css'">
+</head>
+<body>
+<a class="skip-link" href="#view">Skip to main content</a>
+<div id="app" class="app">
+  <aside id="sidebar" class="sidebar" aria-label="Primary">
+    <a class="brand" href="#/dashboard" aria-label="Aeolian Shield home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="38" height="38"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#ff7a45"/></linearGradient></defs><path d="M32 5 L53 12.5 V30 C53 45 44 54.5 32 59 C20 54.5 11 45 11 30 V12.5 Z" fill="rgba(245,158,11,.12)" stroke="url(#lg1)" stroke-width="3.5" stroke-linejoin="round"/><path d="M19 43 L28.5 25.5 L31 30.5 L33.5 25.5 L45 43 Z" fill="url(#lg1)"/><circle cx="32" cy="18" r="2.7" fill="#2dd4bf"/></svg>
+      </span>
+      <span class="brand-text"><strong>Aeolian Shield</strong><small>Evacuation Intelligence</small></span>
+    </a>
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation"></nav>
+    <div class="sidebar-foot">
+      <span class="badge badge-synthetic" title="All island, population and hazard data in this system is synthetic training data">Synthetic data</span>
+      <div id="user-chip" class="user-chip"></div>
+    </div>
+  </aside>
+
+  <div class="shell">
+    <header id="topbar" class="topbar">
+      <div class="topbar-title">
+        <h1 id="page-title">Dashboard</h1>
+        <p id="page-subtitle" class="page-subtitle"></p>
+      </div>
+      <div class="topbar-actions">
+        <label class="global-search">
+          <span class="sr-only">Search scenarios</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="global-search" type="search" placeholder="Search scenarios…  ( / )" autocomplete="off">
+        </label>
+        <span id="weather-chip" class="weather-chip" title="Current island weather"></span>
+        <span id="role-badge"></span>
+      </div>
+    </header>
+    <main id="view" class="view" tabindex="-1" aria-live="polite"></main>
+    <footer class="app-footer">
+      <span>Aeolian Shield · Synthetic training simulator — not for real emergency decisions.</span>
+      <span id="footer-version"></span>
+    </footer>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+<noscript><p style="padding:2rem;font-family:system-ui">Aeolian Shield needs JavaScript enabled to run the evacuation console.</p></noscript>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="static/app.js" onerror="var s=document.createElement('script');s.src='app.js';document.body.appendChild(s)"></script>
+</body>
+</html>

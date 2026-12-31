@@ -1,0 +1,27 @@
+@startuml
+title Sequence Diagram - Login, Policy & Weather Run
+actor Planner
+participant "API Controller\napi.py (MVC)" as API
+participant "Facade\nservices.py" as Facade
+participant "Auth/RBAC\nsecurity.py" as Auth
+participant "Policy Service\n+ Open-Meteo" as Pol
+participant "Simulation Engine" as Engine
+participant EventBus as Bus
+Planner -> API : 1: POST /api/auth/login
+API -> Auth : 2: authenticate + issue token
+Auth --> API : 3: signed token (role claim)
+Planner -> API : 4: POST run (Bearer, weather)
+API -> Auth : 5: verify token + RBAC [run]
+API -> Facade : 6: run_simulation(id, policy, weather)
+Facade -> Pol : 7: resolve policy (parse+validate), fetch weather
+Pol --> Facade : 8: PolicyDocument + WeatherSnapshot (or fallback)
+Facade -> Engine : 9: run(scenario, policy, weather)
+loop each tick
+  Engine -> Engine : 10: policy evaluate -> actions, Dijkstra, move
+  Engine -> Bus : 11: publish(alert / firing)
+end
+Engine --> Facade : 12: SimulationResult (metrics, firings, weather)
+Facade --> API : 13: result dict
+API --> Planner : 14: 200 JSON
+note bottom: Errors 401/403/400 policy line-column/404/409
+@enduml

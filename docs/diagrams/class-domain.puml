@@ -1,0 +1,58 @@
+@startuml
+title Class Diagram 1 - Core Domain
+class Island {
+  + id, name: str
+  + synthetic: bool = True
+  - zones: dict[str, Zone]
+  - routes: dict[str, Route]
+  - shelters, ports: dict
+  - groups: list[PopulationGroup]
+  + total_population: int
+  + vulnerable_population: int
+  + clone(); to_dict()/from_dict()
+}
+class Zone { + id, name: str; + kind: ZoneKind; + x, y: float; + population: int; + vulnerable_population: int; + distance_to(other): float }
+class Route { + id: str; + source_id, dest_id: str; + distance_km: float; + capacity_per_tick: int; + mode: TransportMode; + base_time_ticks: float; + closed: bool; + other_end(zone_id): str }
+class Shelter { + id, name: str; + zone_id: str; + capacity: int; + accessible: bool; + supplies: int; + open: bool; + effective_capacity: int }
+class Port { + id, name: str; + zone_id: str; + ferry_capacity_per_tick: int; + open: bool }
+class PopulationGroup { + id, name: str; + zone_id: str; + size: int; + vulnerable_count: int; + needs_accessible: bool }
+class Scenario <<State pattern>> {
+  + id, name: str
+  + state: ScenarioState
+  + closed_route_ids: set[str]
+  + extra_ferry_capacity: int
+  + opened_shelter_ids: set[str]
+  + routing_strategy, allocation_strategy: str
+  + max_ticks, seed: int
+  + validate(); start(); pause(); resume(); complete(); archive()
+  + effective_island(): Island
+}
+abstract class Hazard {
+  + kind: str
+  + sector_zone_ids: set[str]
+  + start_tick, peak_tick: int
+  + max_intensity: float
+  + {abstract} intensity_at(tick, zone)
+  + edge_weight_factor(...)
+}
+class AshFallHazard
+class LavaFlowHazard
+class GasPlumeHazard
+class TsunamiAlertHazard
+class Alert { + id: str; + level: AlertLevel; + message: str; + tick: int; + scenario_id: str; + zone_id: str }
+enum AlertLevel { info; watch; warning; emergency }
+enum ScenarioState { draft; validated; running; paused; completed; archived }
+Island "1" *-- "1..*" Zone
+Island "1" *-- "0..*" Route
+Island "1" *-- "0..*" Shelter
+Island "1" *-- "0..*" Port
+Island "1" *-- "1..*" PopulationGroup
+Scenario "1" *-- "1" Island
+Scenario "1" *-- "1" Hazard
+Hazard <|-- AshFallHazard
+Hazard <|-- LavaFlowHazard
+Hazard <|-- GasPlumeHazard
+Hazard <|-- TsunamiAlertHazard
+Alert --> AlertLevel : level
+Scenario --> ScenarioState : state
+@enduml

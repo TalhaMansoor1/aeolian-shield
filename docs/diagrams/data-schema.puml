@@ -1,0 +1,28 @@
+@startuml
+title Data Schema - Persisted Entities (ER-style)
+entity SCENARIO { * id: str -- name; state; island_id FK; policy_id FK nullable; policy_source snapshot; closed_route_ids; routing/allocation; max_ticks, seed, version }
+entity ISLAND { * id: str -- name; synthetic = True }
+entity "HAZARD (embedded)" as HAZARD { kind; sector_zone_ids; start/peak_tick; max_intensity }
+entity ZONE { * id: str -- island_id FK; name, kind; x, y; population; vulnerable_population }
+entity ROUTE { * id: str -- source_id FK; dest_id FK; distance_km; capacity_per_tick; mode; closed }
+entity SHELTER { * id: str -- zone_id FK; capacity, supplies; accessible, open }
+entity PORT { * id: str -- zone_id FK; ferry_capacity_per_tick; open }
+entity POPULATION_GROUP { * id: str -- zone_id FK; size; vulnerable_count; needs_accessible }
+entity POLICY { * id: str -- name; source (DSL); version; history }
+entity USER_ACCOUNT { * id: str -- username unique; role; password_hash PBKDF2 (Fernet at rest); active; version }
+entity RESULT { * scenario_id FK -- metrics; allocation; policy_firings; weather; synthetic }
+entity TICK_SNAPSHOT { result FK; tick; evacuated/sheltered/ferried/waiting; shelter_loads; route_congestion }
+entity ALERT { * id: str -- scenario_id FK; zone_id FK nullable; level; message; tick }
+ISLAND ||--|| SCENARIO
+SCENARIO ||--|| HAZARD
+ISLAND ||--|{ ZONE
+ZONE ||--o{ ROUTE
+ZONE ||--o{ SHELTER
+ZONE ||--o{ PORT
+ZONE ||--o{ POPULATION_GROUP
+POLICY ||--o{ SCENARIO
+SCENARIO ||--o| RESULT
+RESULT ||--o{ TICK_SNAPSHOT
+RESULT ||--o{ ALERT
+note bottom: SQLite scenarios(id PK, name, data) + documents(collection, id, data); schema v2, v1->v2 migration.
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+title Activity Diagram - Planning Process
+|Planner|
+start
+:Create scenario;
+|System|
+:Persist scenario (repository);
+|Planner|
+:Define hazard sector + what-if levers;
+|System|
+:Validate scenario;
+if (valid?) then (yes)
+else (no)
+  |Planner|
+  :Fix problems;
+  detach
+endif
+|Planner|
+:Run simulation;
+|System|
+:Check role + state;
+|Engine|
+:Build island graph;
+repeat
+  :Execute one tick;
+repeat while (all evacuated or max_ticks?) is (no)
+|System|
+:Store result + publish alerts;
+|Planner|
+fork
+  :Replay timeline;
+fork again
+  :Compare what-if;
+fork again
+  :Export JSON/CSV/.ics;
+end fork
+stop
+@enduml

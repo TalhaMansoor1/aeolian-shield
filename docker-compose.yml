@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    image: aeolian-shield:latest
+    container_name: aeolian-shield
+    ports:
+      - "8000:8000"
+    environment:
+      AEOLIAN_HOST: "0.0.0.0"
+      AEOLIAN_PORT: "8000"
+      AEOLIAN_DATA_DIR: "/app/data"
+      # Set these in a local .env / secrets manager for real deployments:
+      AEOLIAN_SECRET_KEY: "${AEOLIAN_SECRET_KEY:-}"
+      AEOLIAN_ENCRYPTION_KEY: "${AEOLIAN_ENCRYPTION_KEY:-}"
+    volumes:
+      - aeolian-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  aeolian-data:

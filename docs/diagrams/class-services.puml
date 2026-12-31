@@ -1,0 +1,45 @@
+@startuml
+title Class Diagram 2 - Users, Strategies, Engine, Services
+abstract class User { + id, name: str; + role: str; + {abstract} permissions; + can(action): bool }
+class Planner
+class MunicipalOperator
+class ShelterManager
+class Citizen
+abstract class RoutingStrategy <<Strategy>> { + name: str; + {abstract} edge_cost(route, hazard, congestion); + weight_fn() }
+class FastestRouting
+class SafestRouting
+class BalancedRouting
+abstract class AllocationStrategy <<Strategy>> { + name: str; + allocate(groups, shelters, island); # {abstract} _group_order(); # {abstract} _shelter_order() }
+class NearestAllocation
+class CapacityBalancedAllocation
+class VulnerableFirstAllocation
+class SimulationEngine { - event_bus; - lock; + run(scenario): SimulationResult }
+class SimulationResult { + scenario_id: str; + metrics: dict; + timeline: list; + alerts: list; + allocation: dict }
+class TickSnapshot { + tick: int; + evacuated: int; + sheltered: int; + ferried: int; + waiting: int }
+class AeolianShieldFacade <<Facade>> { + create_scenario(); + validate(id); + run(id); + what_if(); + compare(ids); + export_json/csv/log(id) }
+class ScenarioService
+class AllocationService
+class AlertService
+class AnalyticsService
+class HazardFactory <<Factory>>
+class ScenarioFactory <<Factory>>
+class EventBus <<Observer>> { + subscribe(); + publish() }
+class AppConfig <<Singleton>>
+User <|-- Planner
+User <|-- MunicipalOperator
+User <|-- ShelterManager
+User <|-- Citizen
+RoutingStrategy <|-- FastestRouting
+RoutingStrategy <|-- SafestRouting
+RoutingStrategy <|-- BalancedRouting
+AllocationStrategy <|-- NearestAllocation
+AllocationStrategy <|-- CapacityBalancedAllocation
+AllocationStrategy <|-- VulnerableFirstAllocation
+SimulationEngine --> SimulationResult : creates
+SimulationResult "1" *-- "0..*" TickSnapshot
+AeolianShieldFacade --> ScenarioService : delegates
+AeolianShieldFacade --> AllocationService
+AeolianShieldFacade --> AlertService
+AeolianShieldFacade --> AnalyticsService
+ScenarioService ..> SimulationEngine : uses
+@enduml

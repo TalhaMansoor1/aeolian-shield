@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aeolian-shield"
+version = "2.1.0"
+description = "Volcanic island evacuation and shelter coordination simulator (synthetic training data)"
+requires-python = ">=3.12"
+dependencies = ["cryptography>=42.0"]
+
+[project.optional-dependencies]
+dev = ["weasyprint>=60", "markdown>=3.5"]
+
+[tool.setuptools.packages.find]
+include = ["aeolian_shield*"]
+
+[tool.setuptools.package-data]
+aeolian_shield = ["static/*.html", "static/*.css", "static/*.js",
+                  "static/*.svg"]

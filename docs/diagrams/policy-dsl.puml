@@ -1,0 +1,20 @@
+@startuml
+title Evacuation Policy DSL - Grammar, Pipeline & Lifecycle
+rectangle "Grammar (EBNF abbreviated)\npolicy := POLICY IDENT statement*\nrule := WHEN condition THEN action\ndirective := PRIORITISE vulnerable FIRST | ALLOCATE BY strategy [WHERE accessible = BOOL] | ROUTE BY strategy [WITH weight+]\ncondition := or/and/not over operands (tick, hazard.<kind>, unassigned, congestion.<route>, shelter_load.<shelter>, ...)\naction := CLOSE/OPEN route|shelter IDENT | ADD FERRY n | ALERT level [string]" as Grammar
+[Lexer - tokens with line/column] as Lexer
+[Parser - recursive descent to AST, no eval] as Parser
+[Semantic validation - ids, strategies, ranges] as Valid
+[PolicyRuntime interpreter - edge-triggered, every tick] as Runtime
+[Engine actions - close/open, ferry, alert, re-allocate] as Actions
+[Directives - strategies, weights, accessible, vulnerable-first] as Directives
+[Firings logged in timeline + result] as Firings
+Grammar --> Lexer : source
+Lexer --> Parser
+Parser --> Valid
+Valid --> Runtime
+Runtime --> Actions
+Runtime --> Directives
+Actions --> Firings
+Directives --> Firings
+note bottom: Lifecycle: write -> validate (line/col) -> save v1 -> attach snapshot -> run per tick -> update v2 (history). Demo ash_response: 15 -> 11 ticks.
+@enduml
