@@ -14,6 +14,16 @@ the timeline and export results. Citizens get read-only access.
 > are entirely fictional. It is **not a real emergency system**, has **no
 > real alert feeds**, and must never be used for real evacuation decisions.
 
+## Screenshots
+
+![Simulation results](docs/screenshots/simulation.png)
+
+![Policy Studio](docs/screenshots/policy-studio.png)
+
+![Scenarios](docs/screenshots/scenarios.png)
+
+Design diagrams (use case, class, sequence, component, deployment, data schema and more) are in [`docs/diagrams/`](docs/diagrams/).
+
 ## Highlights
 
 - **Domain model**: island zones/nodes, routes, shelters, ports and
